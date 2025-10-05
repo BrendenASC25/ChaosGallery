@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gallery of Beautiful Chaos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="%2300ffff" opacity="0.7"/></svg>'), auto;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Background */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('Page2background.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            filter: brightness(0.3) contrast(1.3) saturate(1.2);
+        }
+
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(255, 0, 255, 0.2), 
+                rgba(0, 255, 255, 0.15),
+                rgba(138, 43, 226, 0.25));
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Chaos Intensifies - Elements start glitching */
+        body.chaos-mode .exhibit-item {
+            animation: itemGlitch 0.3s infinite, itemDrift 8s ease-in-out infinite;
+        }
+
+        body.chaos-mode .title {
+            animation: titleShake 0.2s infinite, textScramble 4s infinite;
+        }
+
+        body.chaos-mode .bg-layer {
+            animation: bgPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { filter: brightness(0.3) contrast(1.3) saturate(1.2); }
+            50% { filter: brightness(0.5) contrast(1.5) saturate(0.8) hue-rotate(30deg); }
+        }
+
+        @keyframes itemGlitch {
+            0%, 90% { transform: translate(0, 0); }
+            92% { transform: translate(-5px, 2px); }
+            94% { transform: translate(3px, -3px); }
+            96% { transform: translate(-2px, 1px); }
+            98% { transform: translate(0, 0); }
+        }
+
+        @keyframes itemDrift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, -10px) rotate(2deg); }
+            50% { transform: translate(-5px, 15px) rotate(-3deg); }
+            75% { transform: translate(15px, 5px) rotate(1deg); }
+        }
+
+        @keyframes titleShake {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-3px, 2px); }
+            50% { transform: translate(3px, -2px); }
+            75% { transform: translate(-2px, -1px); }
+        }
+
+        @keyframes textScramble {
+            0%, 95% { opacity: 1; }
+            96% { opacity: 0.3; }
+            97% { opacity: 0.8; }
+            98% { opacity: 0.5; }
+            99% { opacity: 1; }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 40px 20px 100px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            text-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: #ff1493;
+            margin-top: 15px;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        /* Exhibit Items */
+        .exhibit-item {
+            position: relative;
+            background: rgba(20, 20, 40, 0.7);
+            border: 2px solid rgba(138, 43, 226, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            animation: floatIn 1s ease-out backwards;
+        }
+
+        .exhibit-item:nth-child(1) { animation-delay: 0.1s; }
+        .exhibit-item:nth-child(2) { animation-delay: 0.2s; }
+        .exhibit-item:nth-child(3) { animation-delay: 0.3s; }
+        .exhibit-item:nth-child(4) { animation-delay: 0.4s; }
+        .exhibit-item:nth-child(5) { animation-delay: 0.5s; }
+        .exhibit-item:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .exhibit-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #00ffff;
+            box-shadow: 0 20px 60px rgba(0, 255, 255, 0.4);
+            background: rgba(40, 20, 60, 0.8);
+        }
+
+        .exhibit-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px currentColor);
+            transition: all 0.3s ease;
+        }
+
+        .exhibit-item:hover .exhibit-icon {
+            transform: scale(1.2) rotate(10deg);
+            animation: iconBounce 0.6s ease infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: scale(1.2) rotate(10deg) translateY(0); }
+            50% { transform: scale(1.2) rotate(10deg) translateY(-10px); }
+        }
+
+        .exhibit-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff00ff;
+            margin-bottom: 15px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .exhibit-preview {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            animation: modalFadeIn 0.3s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(20, 20, 40, 0.95), rgba(60, 20, 80, 0.95));
+            border: 3px solid #00ffff;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            animation: modalSlideIn 0.5s ease-out;
+            box-shadow: 0 0 60px rgba(0, 255, 255, 0.6);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: scale(0.7) rotate(-5deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            color: #ff1493;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #00ffff;
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: modalIconSpin 2s ease-in-out infinite;
+        }
+
+        @keyframes modalIconSpin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(10deg) scale(1.1); }
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            color: #ff00ff;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+        }
+
+        .modal-story {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .modal-lesson {
+            background: rgba(0, 255, 255, 0.1);
+            border-left: 4px solid #00ffff;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            color: #00ffff;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Stabilize Button */
+        .stabilize-btn {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #ff1493, #8a2be2);
+            border: 3px solid #00ffff;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: stabilizePulse 2s ease-in-out infinite;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.6);
+            display: none;
+        }
+
+        .stabilize-btn.show {
+            display: block;
+        }
+
+        @keyframes stabilizePulse {
+            0%, 100% { 
+                box-shadow: 0 10px 40px rgba(255, 20, 147, 0.6);
+                transform: translateX(-50%) scale(1);
+            }
+            50% { 
+                box-shadow: 0 15px 60px rgba(0, 255, 255, 0.8);
+                transform: translateX(-50%) scale(1.05);
+            }
+        }
+
+        .stabilize-btn:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 20px 80px rgba(0, 255, 255, 1);
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        /* Icon Sidebar */
+        .icon-sidebar {
+            position: fixed;
+            top: 120px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 200;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #8a2be2, #ff1493);
+            border: 2px solid #00ffff;
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .icon-btn svg { width: 26px; height: 26px; color: #fff; }
+
+        .icon-btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 30px rgba(0,255,255,0.15); }
+
+        /* Spawn note */
+        .spawn-note {
+            position: fixed;
+            left: 50%;
+            top: 18px;
+            transform: translateX(-50%);
+            background: rgba(138,43,226,0.95);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            z-index: 300;
+            box-shadow: 0 8px 30px rgba(0,255,255,0.12);
+            animation: pulseNote 2.6s ease-in-out infinite;
+        }
+
+        @keyframes pulseNote {
+            0%,100% { transform: translateX(-50%) scale(1); opacity: 0.95 }
+            50% { transform: translateX(-50%) scale(1.06); opacity: 1 }
+        }
+
+        .spawn-note.flash {
+            animation: none;
+            transform: translateX(-50%) scale(1.15);
+            box-shadow: 0 18px 60px rgba(0,255,255,0.25);
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: rgba(138, 43, 226, 0.8);
+            border: 2px solid #00ffff;
+            border-radius: 30px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 255, 255, 0.8);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.6);
+        }
+
+        /* Visit Counter */
+        .visit-counter {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: rgba(20, 20, 40, 0.9);
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            padding: 15px 25px;
+            font-size: 0.9rem;
+            color: #00ffff;
+            z-index: 100;
+            animation: counterFade 1s ease-out 2s backwards;
+        }
+
+        @keyframes counterFade {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .counter-number {
+            font-size: 1.5rem;
+            color: #ff00ff;
+            font-weight: bold;
+            display: block;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        /* Responsive */
+        /* Submission Section */
+        .submission-section {
+            max-width: 800px;
+            margin: 80px auto 0;
+            padding: 50px;
+            background: rgba(20, 20, 40, 0.8);
+            border: 2px solid rgba(138, 43, 226, 0.6);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .submission-title {
+            font-size: 2.5rem;
+            color: #ff00ff;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+        }
+
+        .submission-subtitle {
+            text-align: center;
+            color: #00ffff;
+            font-size: 1rem;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .submission-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 18px 25px;
+            background: rgba(40, 20, 60, 0.6);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: #00ffff;
+            background: rgba(40, 20, 60, 0.9);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #8a2be2, #ff1493);
+            border: 2px solid #00ffff;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 255, 255, 0.8);
+            border-color: #ff00ff;
+        }
+
+        .submit-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 10px 80px;
+            }
+            .title {
+                font-size: 2rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .modal-content {
+                padding: 30px 20px;
+            }
+            .nav-buttons {
+                top: 15px;
+                right: 15px;
+                gap: 10px;
+            }
+            .nav-btn {
+                padding: 10px 18px;
+                font-size: 0.8rem;
+            }
+            .stabilize-btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+                bottom: 20px;
+            }
+            .visit-counter {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 15px;
+            }
+            .submission-section {
+                padding: 30px 20px;
+                margin-top: 50px;
+            }
+            .submission-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-layer"></div>
+    <div class="gradient-overlay"></div>
+
+    <div class="spawn-note" id="spawnNote">Click anywhere to spawn glitches</div>
+
+    <!-- Navigation -->
+    <div class="nav-buttons">
+        <a href="page1.html" class="nav-btn">← BACK</a>
+        <a href="page3.html" class="nav-btn">FINALE →</a>
+    </div>
+    
+        <!-- Icon Sidebar -->
+        <div class="icon-sidebar" aria-hidden="true">
+            <a href="#" class="icon-btn" id="iconBtn1" title="Icon 1">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                    <path fill-rule="evenodd" d="M8.478 1.6a.75.75 0 0 1 .273 1.026 3.72 3.72 0 0 0-.425 1.121c.058.058.118.114.18.168A4.491 4.491 0 0 1 12 2.25c1.413 0 2.673.651 3.497 1.668.06-.054.12-.11.178-.167a3.717 3.717 0 0 0-.426-1.125.75.75 0 1 1 1.298-.752 5.22 5.22 0 0 1 .671 2.046.75.75 0 0 1-.187.582c-.241.27-.505.52-.787.749a4.494 4.494 0 0 1 .216 2.1c-.106.792-.753 1.295-1.417 1.403-.182.03-.364.057-.547.081.152.227.273.476.359.742a23.122 23.122 0 0 0 3.832-.803 23.241 23.241 0 0 0-.345-2.634.75.75 0 0 1 1.474-.28c.21 1.115.348 2.256.404 3.418a.75.75 0 0 1-.516.75c-1.527.499-3.119.854-4.76 1.049-.074.38-.22.735-.423 1.05 2.066.209 4.058.672 5.943 1.358a.75.75 0 0 1 .492.75 24.665 24.665 0 0 1-1.189 6.25.75.75 0 0 1-1.425-.47 23.14 23.14 0 0 0 1.077-5.306c-.5-.169-1.009-.32-1.524-.455.068.234.104.484.104.746 0 3.956-2.521 7.5-6 7.5-3.478 0-6-3.544-6-7.5 0-.262.037-.511.104-.746-.514.135-1.022.286-1.522.455.154 1.838.52 3.616 1.077 5.307a.75.75 0 1 1-1.425.468 24.662 24.662 0 0 1-1.19-6.25.75.75 0 0 1 .493-.749 24.586 24.586 0 0 1 4.964-1.24h.01c.321-.046.644-.085.969-.118a2.983 2.983 0 0 1-.424-1.05 24.614 24.614 0 0 1-4.76-1.05.75.75 0 0 1-.516-.75c.057-1.16.194-2.302.405-3.417a.75.75 0 0 1 1.474.28c-.164.862-.28 1.74-.345 2.634 1.237.371 2.517.642 3.832.803.085-.266.207-.515.359-.742a18.698 18.698 0 0 1-.547-.08c-.664-.11-1.311-.612-1.417-1.404a4.535 4.535 0 0 1 .217-2.103 6.788 6.788 0 0 1-.788-.751.75.75 0 0 1-.187-.583 5.22 5.22 0 0 1 .67-2.04.75.75 0 0 1 1.026-.273Z" clip-rule="evenodd" />
+                </svg>
+            </a>
+            <a href="#" class="icon-btn" id="iconBtn2" title="Icon 2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                    <path d="M10.5 1.875a1.125 1.125 0 0 1 2.25 0v8.219c.517.162 1.02.382 1.5.659V3.375a1.125 1.125 0 0 1 2.25 0v10.937a4.505 4.505 0 0 0-3.25 2.373 8.963 8.963 0 0 1 4-.935A.75.75 0 0 0 18 15v-2.266a3.368 3.368 0 0 1 .988-2.37 1.125 1.125 0 0 1 1.591 1.59 1.118 1.118 0 0 0-.329.79v3.006h-.005a6 6 0 0 1-1.752 4.007l-1.736 1.736a6 6 0 0 1-4.242 1.757H10.5a7.5 7.5 0 0 1-7.5-7.5V6.375a1.125 1.125 0 0 1 2.25 0v5.519c.46-.452.965-.832 1.5-1.141V3.375a1.125 1.125 0 0 1 2.25 0v6.526c.495-.1.997-.151 1.5-.151V1.875Z" />
+                </svg>
+            </a>
+        </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">The Gallery of Beautiful Chaos</h1>
+            <p class="subtitle">Click to explore • Watch the chaos unfold</p>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+            <!-- Exhibit 1 -->
+            <div class="exhibit-item" data-exhibit="1">
+                <div class="exhibit-icon">💀</div>
+                <h3 class="exhibit-title">The Dead Startup</h3>
+                <p class="exhibit-preview">"We raised $2M, burned it all, learned everything..."</p>
+            </div>
+
+            <!-- Exhibit 2 -->
+            <div class="exhibit-item" data-exhibit="2">
+                <div class="exhibit-icon">🎯</div>
+                <h3 class="exhibit-title">Missed the Shot</h3>
+                <p class="exhibit-preview">"Sometimes the best opportunities are the ones you fumble..."</p>
+            </div>
+
+            <!-- Exhibit 3 -->
+            <div class="exhibit-item" data-exhibit="3">
+                <div class="exhibit-icon">🔥</div>
+                <h3 class="exhibit-title">The Dumpster Fire</h3>
+                <p class="exhibit-preview">"When your code compiles but everything explodes anyway..."</p>
+            </div>
+
+            <!-- Exhibit 4 -->
+            <div class="exhibit-item" data-exhibit="4">
+                <div class="exhibit-icon">🎭</div>
+                <h3 class="exhibit-title">The Imposter</h3>
+                <p class="exhibit-preview">"Faked it til I made it, then realized everyone else was too..."</p>
+            </div>
+
+            <!-- Exhibit 5 -->
+            <div class="exhibit-item" data-exhibit="5">
+                <div class="exhibit-icon">⚡</div>
+                <h3 class="exhibit-title">The Crash</h3>
+                <p class="exhibit-preview">"Lost everything in production. Rebuilt stronger. No regrets..."</p>
+            </div>
+
+            <!-- Exhibit 6 -->
+            <div class="exhibit-item" data-exhibit="6">
+                <div class="exhibit-icon">🌈</div>
+                <h3 class="exhibit-title">Beautiful Mistake</h3>
+                <p class="exhibit-preview">"The bug became the feature. The glitch became the art..."</p>
+            </div>
+        </div>
+
+        <!-- User Submission Section -->
+        <div class="submission-section">
+            <h2 class="submission-title">Share Your Failure</h2>
+            <p class="submission-subtitle">Add your story to the gallery (visual only - not stored)</p>
+            <form class="submission-form" id="submissionForm">
+                <div class="form-group">
+                    <input type="text" id="failureTitle" class="form-input" placeholder="Title of your failure..." required>
+                </div>
+                <div class="form-group">
+                    <textarea id="failureStory" class="form-textarea" placeholder="Tell us what happened and what you learned..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span>Add to Gallery</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stabilize Button -->
+    <button class="stabilize-btn" id="stabilizeBtn">STABILIZE GALLERY</button>
+
+    <!-- Visit Counter -->
+    <div class="visit-counter">
+        <div>Exhibits Explored:</div>
+        <span class="counter-number" id="visitCounter">0</span>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div class="modal-icon" id="modalIcon"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-story" id="modalStory"></p>
+            <div class="modal-lesson" id="modalLesson"></div>
+        </div>
+    </div>
+
+    <!-- Audio (carries from page 1) -->
+    <audio id="bgMusic" loop>
+        <source src="musicforwebsite.wav" type="audio/wav">
+    </audio>
+
+    <script>
+        // Exhibit Data
+        const exhibits = {
+            1: {
+                icon: "💀",
+                title: "The Dead Startup",
+                story: "Built an app to 'disrupt' the food delivery space. Spent 6 months perfecting the UI. Launched to crickets. Turned out nobody wanted another delivery app. But I learned more about user research, market validation, and ego management in those 6 months than in 4 years of school.",
+                lesson: "Lesson: Fall in love with the problem, not your solution. And maybe talk to users BEFORE building."
+            },
+            2: {
+                icon: "🎯",
+                title: "Missed the Shot",
+                story: "Got offered a position at a startup that later became a unicorn. Turned it down because the salary was $10k less than I wanted. They IPO'd 3 years later. Every early employee became a millionaire. I was working at a corporate job I hated. But it taught me that money isn't everything, and I eventually found something I actually loved.",
+                lesson: "Lesson: Sometimes missing out teaches you what you really value. Spoiler: it's not always money."
+            },
+            3: {
+                icon: "🔥",
+                title: "The Dumpster Fire",
+                story: "Deployed to production on a Friday at 5pm. Classic mistake. Broke the entire platform. Database got corrupted. 10,000 users couldn't access their accounts. Spent the weekend fixing it, barely slept. Monday morning, boss said: 'At least you learned to never deploy on Fridays.' Best lesson ever.",
+                lesson: "Lesson: Some lessons can only be learned through fire. Also, NEVER deploy on Fridays."
+            },
+            4: {
+                icon: "🎭",
+                title: "The Imposter",
+                story: "Got into a top coding bootcamp. Felt like everyone was smarter than me. Struggled every single day. Almost quit 3 times. Barely graduated. Years later, I found out EVERYONE felt the same way. Imposter syndrome is just proof you're pushing your limits.",
+                lesson: "Lesson: Everyone's faking it. The difference is whether you quit or keep going."
+            },
+            5: {
+                icon: "⚡",
+                title: "The Crash",
+                story: "Accidentally deleted the production database. No backup. Lost 3 months of user data. Company almost went under. Rebuilt everything from scratch in 2 weeks with the team. Implemented the best backup system in the industry. That 'failure' became our competitive advantage.",
+                lesson: "Lesson: Catastrophic failures force you to build better systems. Pressure creates diamonds."
+            },
+            6: {
+                icon: "🌈",
+                title: "Beautiful Mistake",
+                story: "Was trying to build a serious productivity app. Accidentally made the UI way too colorful and chaotic. Users LOVED it. Said it made work feel less stressful. The 'bug' became our brand identity. Now we're known for making productivity tools that don't feel like punishment.",
+                lesson: "Lesson: Sometimes your mistakes are more valuable than your plans. Stay open to happy accidents."
+            }
+        };
+
+        // Elements
+        const modal = document.getElementById('modal');
+        const modalClose = document.getElementById('modalClose');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalStory = document.getElementById('modalStory');
+        const modalLesson = document.getElementById('modalLesson');
+        const stabilizeBtn = document.getElementById('stabilizeBtn');
+        const visitCounter = document.getElementById('visitCounter');
+        const bgMusic = document.getElementById('bgMusic');
+        const exhibitItems = document.querySelectorAll('.exhibit-item');
+
+        let visitCount = 0;
+        let chaosActivated = false;
+
+        // Check if music should continue playing
+        window.addEventListener('load', () => {
+            if (localStorage.getItem('musicPlaying') === 'true') {
+                bgMusic.play().catch(e => console.log('Audio autoplay prevented'));
+            }
+        });
+
+        // Open Modal
+        exhibitItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const exhibitId = this.getAttribute('data-exhibit');
+                const exhibit = exhibits[exhibitId];
+
+                modalIcon.textContent = exhibit.icon;
+                modalTitle.textContent = exhibit.title;
+                modalStory.textContent = exhibit.story;
+                modalLesson.textContent = exhibit.lesson;
+
+                modal.classList.add('active');
+
+                // Increment visit counter
+                visitCount++;
+                visitCounter.textContent = visitCount;
+
+                // Activate chaos after 3 visits
+                if (visitCount >= 3 && !chaosActivated) {
+                    activateChaos();
+                }
+            });
+        });
+
+        // Close Modal
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Activate Chaos Mode
+        function activateChaos() {
+            chaosActivated = true;
+            document.body.classList.add('chaos-mode');
+            stabilizeBtn.classList.add('show');
+
+            // Show warning message
+            showFloatingMessage("⚠️ CHAOS MODE ACTIVATED", window.innerWidth / 2, window.innerHeight / 2);
+        }
+
+        // Stabilize Gallery
+        stabilizeBtn.addEventListener('click', function() {
+            document.body.classList.remove('chaos-mode');
+            this.classList.remove('show');
+            chaosActivated = false;
+
+            showFloatingMessage("✨ STABILIZED... for now", window.innerWidth / 2, window.innerHeight / 2);
+
+            // Reactivate chaos after some time
+            setTimeout(() => {
+                if (visitCount >= 3) {
+                    activateChaos();
+                }
+            }, 8000);
+        });
+
+        // Floating messages
+        function showFloatingMessage(text, x, y) {
+            const msg = document.createElement('div');
+            msg.style.position = 'fixed';
+            msg.style.left = x + 'px';
+            msg.style.top = y + 'px';
+            msg.style.transform = 'translate(-50%, -50%)';
+            msg.style.padding = '20px 40px';
+            msg.style.background = 'rgba(138, 43, 226, 0.95)';
+            msg.style.border = '3px solid #00ffff';
+            msg.style.borderRadius = '15px';
+            msg.style.color = '#fff';
+            msg.style.fontSize = '1.5rem';
+            msg.style.fontWeight = 'bold';
+            msg.style.zIndex = '10000';
+            msg.style.animation = 'messagePop 3s ease-out forwards';
+            msg.style.boxShadow = '0 0 40px rgba(0, 255, 255, 0.8)';
+            msg.textContent = text;
+            document.body.appendChild(msg);
+
+            setTimeout(() => msg.remove(), 3000);
+        }
+
+        // Add message animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes messagePop {
+                0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+                10% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+                90% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8) translateY(-50px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Random glitch particles
+        setInterval(() => {
+            if (chaosActivated) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                createGlitchBurst(x, y);
+            }
+        }, 3000);
+
+        function createGlitchBurst(x, y) {
+            const colors = ['#ff00ff', '#00ffff', '#ff1493'];
+            for (let i = 0; i < 5; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.width = '3px';
+                particle.style.height = '3px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '1';
+                particle.style.animation = 'particleFloat 2s ease-out forwards';
+                const angle = (Math.PI * 2 * i) / 5;
+                const distance = 50 + Math.random() * 50;
+                particle.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+                document.body.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 2000);
+            }
+        }
+
+        const particleStyle = document.createElement('style');
+        particleStyle.textContent = `
+            @keyframes particleFloat {
+                0% { 
+                    opacity: 1;
+                    transform: translate(0, 0) scale(1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(var(--dx), var(--dy)) scale(0);
+                }
+            }
+        `;
+        document.head.appendChild(particleStyle);
+
+        // Form submission (static - just shows message)
+        const submissionForm = document.getElementById('submissionForm');
+        submissionForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('failureTitle').value;
+            
+            // Show success message
+            showFloatingMessage("✨ " + title + " added to the void!", window.innerWidth / 2, window.innerHeight / 2);
+            
+            // Clear form
+            this.reset();
+        });
+
+        // Sidebar icon handlers
+        const iconBtn1 = document.getElementById('iconBtn1');
+        const iconBtn2 = document.getElementById('iconBtn2');
+
+        if (iconBtn1) iconBtn1.addEventListener('click', (e) => { e.preventDefault(); showFloatingMessage('RACECAR BUTTON PEEK', window.innerWidth - 120, 160); });
+        if (iconBtn2) iconBtn2.addEventListener('click', (e) => { e.preventDefault(); const btn = document.getElementById('stabilizeBtn'); btn && btn.classList.toggle('show'); });
+
+        // flash spawn note on global clicks
+        document.addEventListener('click', function(e) {
+            const note = document.getElementById('spawnNote');
+            if (note) {
+                note.classList.add('flash');
+                setTimeout(() => note.classList.remove('flash'), 260);
+            }
+        });
+    </script>
+</body>
+</html>

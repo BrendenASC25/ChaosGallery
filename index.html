@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gallery of Beautiful Chaos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="%23ff00ff" opacity="0.6"/></svg>'), auto;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Background Layer */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('page1background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+            filter: brightness(0.4) contrast(1.2);
+        }
+
+        /* Animated Gradient Overlay */
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(138, 43, 226, 0.3), 
+                rgba(0, 255, 255, 0.2),
+                rgba(255, 20, 147, 0.3),
+                rgba(138, 43, 226, 0.3));
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -1;
+            mix-blend-mode: screen;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Glitch Particles */
+        .glitch-particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: #00ffff;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: particleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { 
+                opacity: 0;
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-100px) scale(1.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(0.5);
+            }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #ff00ff, #00ffff, #ff1493);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite, textGlitch 5s infinite;
+            text-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+            position: relative;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes textGlitch {
+            0%, 90%, 100% { 
+                text-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+            }
+            92%, 96% {
+                text-shadow: 
+                    -2px 0 0 #ff00ff,
+                    2px 0 0 #00ffff,
+                    0 0 30px rgba(255, 0, 255, 0.8);
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            color: #00ffff;
+            margin-top: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            animation: subtitleFade 2s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        @keyframes subtitleFade {
+            to {
+                opacity: 0.9;
+            }
+        }
+
+        /* Music Icon Container */
+        .music-container {
+            position: relative;
+            animation: floatIn 2s ease-out 1s forwards;
+            opacity: 0;
+            margin-bottom: 60px;
+        }
+
+        @keyframes floatIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .music-icon-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .music-icon-wrapper:hover {
+            transform: scale(1.1);
+        }
+
+        .music-icon-wrapper:active {
+            transform: scale(0.95) rotate(5deg);
+        }
+
+        /* Pulsing Ring */
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid #ff00ff;
+            border-radius: 50%;
+            animation: pulseRing 2s ease-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .pulse-ring:nth-child(2) {
+            animation-delay: 0.5s;
+            border-color: #00ffff;
+        }
+
+        .pulse-ring:nth-child(3) {
+            animation-delay: 1s;
+            border-color: #ff1493;
+        }
+
+        /* Music Icon SVG */
+        .music-icon {
+            width: 120px;
+            height: 120px;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 255, 0.8));
+            position: relative;
+            z-index: 5;
+            stroke: #ff00ff;
+            transition: all 0.3s ease;
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 0, 255, 0.8));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(0, 255, 255, 1));
+            }
+        }
+
+        .music-icon-wrapper:hover .music-icon {
+            stroke: #00ffff;
+            transform: rotate(15deg);
+            filter: drop-shadow(0 0 40px rgba(0, 255, 255, 1));
+        }
+
+        .music-icon.playing {
+            animation: spinIcon 4s linear infinite, iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes spinIcon {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Music Text */
+        .music-text {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.3rem;
+            color: #ff1493;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: textFadeIn 1s ease-out 1.5s forwards;
+        }
+
+        @keyframes textFadeIn {
+            to { opacity: 1; }
+        }
+
+        .music-status {
+            display: block;
+            font-size: 0.9rem;
+            color: #00ffff;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Navigation Section */
+        .nav-section {
+            margin-top: 80px;
+            animation: fadeInUp 1.5s ease-out 2s forwards;
+            opacity: 0;
+        }
+
+        /* Icon Sidebar */
+        .icon-sidebar {
+            position: fixed;
+            top: 120px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 200;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #8a2be2, #ff1493);
+            border: 2px solid #00ffff;
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .icon-btn svg { width: 26px; height: 26px; color: #fff; }
+
+        .icon-btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 30px rgba(0,255,255,0.15); }
+
+        /* Spawn note */
+        .spawn-note {
+            position: fixed;
+            left: 50%;
+            top: 18px;
+            transform: translateX(-50%);
+            background: rgba(138,43,226,0.95);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            z-index: 300;
+            box-shadow: 0 8px 30px rgba(0,255,255,0.12);
+            animation: pulseNote 2.6s ease-in-out infinite;
+        }
+
+        @keyframes pulseNote {
+            0%,100% { transform: translateX(-50%) scale(1); opacity: 0.95 }
+            50% { transform: translateX(-50%) scale(1.06); opacity: 1 }
+        }
+
+        .spawn-note.flash {
+            animation: none;
+            transform: translateX(-50%) scale(1.15);
+            box-shadow: 0 18px 60px rgba(0,255,255,0.25);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+        }
+
+        .enter-button {
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #8a2be2, #ff1493);
+            border: 2px solid #00ffff;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.6);
+        }
+
+        .enter-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .enter-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .enter-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 50px rgba(255, 20, 147, 0.8);
+            border-color: #ff00ff;
+        }
+
+        .enter-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Easter Egg Messages */
+        .easter-egg {
+            position: fixed;
+            padding: 15px 25px;
+            background: rgba(138, 43, 226, 0.9);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 1000;
+            animation: easterEggPop 3s ease-out forwards;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+        }
+
+        @keyframes easterEggPop {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-10deg);
+            }
+            10% {
+                opacity: 1;
+                transform: scale(1.1) rotate(5deg);
+            }
+            90% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgba(0, 255, 255, 0.6);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        footer:hover {
+            color: #ff00ff;
+            animation: footerGlitch 0.3s ease;
+        }
+
+        @keyframes footerGlitch {
+            0%, 100% { transform: translate(0); }
+            25% { transform: translate(-2px, 2px); }
+            75% { transform: translate(2px, -2px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+            .music-icon-wrapper {
+                width: 150px;
+                height: 150px;
+            }
+            .music-icon {
+                width: 90px;
+                height: 90px;
+            }
+            .enter-button {
+                padding: 15px 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Layers -->
+    <div class="bg-layer"></div>
+    <div class="gradient-overlay"></div>
+
+    <div class="spawn-note" id="spawnNote">Click anywhere to spawn glitches</div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Icon Sidebar -->
+        <div class="icon-sidebar" aria-hidden="true">
+            <a href="#" class="icon-btn" id="iconBtn1" title="Icon 1">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+  <path fill-rule="evenodd" d="M8.478 1.6a.75.75 0 0 1 .273 1.026 3.72 3.72 0 0 0-.425 1.121c.058.058.118.114.18.168A4.491 4.491 0 0 1 12 2.25c1.413 0 2.673.651 3.497 1.668.06-.054.12-.11.178-.167a3.717 3.717 0 0 0-.426-1.125.75.75 0 1 1 1.298-.752 5.22 5.22 0 0 1 .671 2.046.75.75 0 0 1-.187.582c-.241.27-.505.52-.787.749a4.494 4.494 0 0 1 .216 2.1c-.106.792-.753 1.295-1.417 1.403-.182.03-.364.057-.547.081.152.227.273.476.359.742a23.122 23.122 0 0 0 3.832-.803 23.241 23.241 0 0 0-.345-2.634.75.75 0 0 1 1.474-.28c.21 1.115.348 2.256.404 3.418a.75.75 0 0 1-.516.75c-1.527.499-3.119.854-4.76 1.049-.074.38-.22.735-.423 1.05 2.066.209 4.058.672 5.943 1.358a.75.75 0 0 1 .492.75 24.665 24.665 0 0 1-1.189 6.25.75.75 0 0 1-1.425-.47 23.14 23.14 0 0 0 1.077-5.306c-.5-.169-1.009-.32-1.524-.455.068.234.104.484.104.746 0 3.956-2.521 7.5-6 7.5-3.478 0-6-3.544-6-7.5 0-.262.037-.511.104-.746-.514.135-1.022.286-1.522.455.154 1.838.52 3.616 1.077 5.307a.75.75 0 1 1-1.425.468 24.662 24.662 0 0 1-1.19-6.25.75.75 0 0 1 .493-.749 24.586 24.586 0 0 1 4.964-1.24h.01c.321-.046.644-.085.969-.118a2.983 2.983 0 0 1-.424-1.05 24.614 24.614 0 0 1-4.76-1.05.75.75 0 0 1-.516-.75c.057-1.16.194-2.302.405-3.417a.75.75 0 0 1 1.474.28c-.164.862-.28 1.74-.345 2.634 1.237.371 2.517.642 3.832.803.085-.266.207-.515.359-.742a18.698 18.698 0 0 1-.547-.08c-.664-.11-1.311-.612-1.417-1.404a4.535 4.535 0 0 1 .217-2.103 6.788 6.788 0 0 1-.788-.751.75.75 0 0 1-.187-.583 5.22 5.22 0 0 1 .67-2.04.75.75 0 0 1 1.026-.273Z" clip-rule="evenodd" />
+</svg>
+            </a>
+            <a href="#" class="icon-btn" id="iconBtn2" title="Icon 2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+  <path d="M10.5 1.875a1.125 1.125 0 0 1 2.25 0v8.219c.517.162 1.02.382 1.5.659V3.375a1.125 1.125 0 0 1 2.25 0v10.937a4.505 4.505 0 0 0-3.25 2.373 8.963 8.963 0 0 1 4-.935A.75.75 0 0 0 18 15v-2.266a3.368 3.368 0 0 1 .988-2.37 1.125 1.125 0 0 1 1.591 1.59 1.118 1.118 0 0 0-.329.79v3.006h-.005a6 6 0 0 1-1.752 4.007l-1.736 1.736a6 6 0 0 1-4.242 1.757H10.5a7.5 7.5 0 0 1-7.5-7.5V6.375a1.125 1.125 0 0 1 2.25 0v5.519c.46-.452.965-.832 1.5-1.141V3.375a1.125 1.125 0 0 1 2.25 0v6.526c.495-.1.997-.151 1.5-.151V1.875Z" />
+</svg>
+            </a>
+        </div>
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">The Gallery of Beautiful Chaos</h1>
+            <p class="subtitle">Every mistake is a beat in the song of life</p>
+        </div>
+
+        <!-- Music Icon Section -->
+        <div class="music-container">
+            <div class="music-icon-wrapper" id="musicToggle">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <svg class="music-icon" id="musicIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
+                </svg>
+            </div>
+            <div class="music-text">
+                <span id="musicLabel">Click to Start the Chaos</span>
+                <span class="music-status" id="musicStatus">Silent for now...</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-section">
+            <a href="page2.html" class="enter-button">
+                <span>Enter The Gallery</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Click anywhere to spawn glitches • Hover to feel the vibe</p>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="musicforwebsite.wav" type="audio/wav">
+    </audio>
+
+    <script>
+        // Music Control
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicLabel = document.getElementById('musicLabel');
+        const musicStatus = document.getElementById('musicStatus');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.classList.remove('playing');
+                musicLabel.textContent = 'Paused... Missing the Beat?';
+                musicStatus.textContent = 'Silence is failure too';
+                isPlaying = false;
+            } else {
+                bgMusic.play();
+                musicIcon.classList.add('playing');
+                musicLabel.textContent = 'Now Playing: Beautiful Chaos';
+                musicStatus.textContent = 'Let the failures flow...';
+                isPlaying = true;
+            }
+            
+            // Spawn particles on click
+            createBurst(e.pageX, e.pageY);
+        });
+
+        // Easter Egg Messages
+        const easterEggMessages = [
+            "You clicked the void!",
+            "Oops, but you're learning!",
+            "Even chaos can be beautiful",
+            "That wasn't supposed to happen... or was it?",
+            "Failure detected. Continue?",
+            "You pressed the wrong note!",
+            "Error 404: Perfection not found",
+            "This glitch is a feature",
+            "Mistake acknowledged. Vibing anyway."
+        ];
+
+        // Click anywhere for easter eggs
+        document.addEventListener('click', function(e) {
+            if (e.target.id !== 'musicToggle' && !e.target.closest('#musicToggle')) {
+                spawnEasterEgg(e.pageX, e.pageY);
+                createGlitchParticles(e.pageX, e.pageY);
+            }
+        });
+
+        function spawnEasterEgg(x, y) {
+            const message = easterEggMessages[Math.floor(Math.random() * easterEggMessages.length)];
+            const egg = document.createElement('div');
+            egg.className = 'easter-egg';
+            egg.textContent = message;
+            egg.style.left = x + 'px';
+            egg.style.top = y + 'px';
+            document.body.appendChild(egg);
+
+            setTimeout(() => {
+                egg.remove();
+            }, 3000);
+        }
+
+        // Create glitch particles
+        function createGlitchParticles(x, y) {
+            const colors = ['#ff00ff', '#00ffff', '#ff1493'];
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'glitch-particle';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDelay = (i * 0.1) + 's';
+                particle.style.transform = `translate(${Math.random() * 100 - 50}px, 0)`;
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 3000);
+            }
+        }
+
+        // Create burst effect
+        function createBurst(x, y) {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'glitch-particle';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                const angle = (Math.PI * 2 * i) / 20;
+                const velocity = 100;
+                const dx = Math.cos(angle) * velocity;
+                const dy = Math.sin(angle) * velocity;
+                particle.style.transform = `translate(${dx}px, ${dy}px)`;
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 3000);
+            }
+        }
+
+        // Auto-generate ambient particles
+        setInterval(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = window.innerHeight;
+            createGlitchParticles(x, y);
+        }, 2000);
+
+        // Store music state in localStorage for continuity across pages
+        bgMusic.addEventListener('play', () => {
+            localStorage.setItem('musicPlaying', 'true');
+        });
+
+        bgMusic.addEventListener('pause', () => {
+            localStorage.setItem('musicPlaying', 'false');
+        });
+
+        // Check if music should auto-play on load
+        window.addEventListener('load', () => {
+            if (localStorage.getItem('musicPlaying') === 'true') {
+                bgMusic.play();
+                musicIcon.classList.add('playing');
+                musicLabel.textContent = 'Now Playing: Beautiful Chaos';
+                musicStatus.textContent = 'Let the failures flow...';
+                isPlaying = true;
+            }
+        });
+        
+        // flash spawn note on global clicks and trigger existing easter eggs if available
+        document.addEventListener('click', function(e) {
+            const note = document.getElementById('spawnNote');
+            if (note) {
+                note.classList.add('flash');
+                setTimeout(() => note.classList.remove('flash'), 260);
+            }
+        });
+        
+        // Sidebar icon handlers
+        const iconBtn1 = document.getElementById('iconBtn1');
+        const iconBtn2 = document.getElementById('iconBtn2');
+
+        if (iconBtn1) iconBtn1.addEventListener('click', (e) => { e.preventDefault(); spawnEasterEgg(window.innerWidth - 120, 140); });
+        if (iconBtn2) iconBtn2.addEventListener('click', (e) => { e.preventDefault(); bgMusic.muted = !bgMusic.muted; musicStatus.textContent = bgMusic.muted ? 'Muted' : 'Unmuted'; });
+    </script>
+</body>
+</html>
